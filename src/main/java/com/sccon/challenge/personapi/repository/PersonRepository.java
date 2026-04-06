@@ -23,14 +23,14 @@ public class PersonRepository {
     }
 
     public Person save(Person person) {
-        Objects.requireNonNull(person, "person must not be null");
-        Long id = Objects.requireNonNull(person.id(), "person id must not be null");
+        Objects.requireNonNull(person, "person não deve esta null");
+        Long id = Objects.requireNonNull(person.id(), "person id não deve esta null");
         storage.put(id, person);
         return person;
     }
 
     public Optional<Person> findById(Long id) {
-        return Optional.ofNullable(storage.get(Objects.requireNonNull(id, "id must not be null")));
+        return Optional.ofNullable(storage.get(Objects.requireNonNull(id, "id não deve esta null")));
     }
 
     public List<Person> findAll() {
@@ -38,11 +38,11 @@ public class PersonRepository {
     }
 
     public void deleteById(Long id) {
-        storage.remove(Objects.requireNonNull(id, "id must not be null"));
+        storage.remove(Objects.requireNonNull(id, "id não deve esta null"));
     }
 
     public boolean existsById(Long id) {
-        return storage.containsKey(Objects.requireNonNull(id, "id must not be null"));
+        return storage.containsKey(Objects.requireNonNull(id, "id não deve esta null"));
     }
 
     public Optional<Long> findMaxId() {

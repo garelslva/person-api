@@ -22,12 +22,12 @@ public class PersonSalaryCalculator {
     private final Clock clock;
 
     public PersonSalaryCalculator(Clock clock) {
-        this.clock = Objects.requireNonNull(clock, "clock must not be null");
+        this.clock = Objects.requireNonNull(clock, "clock não deve esta null");
     }
 
     public BigDecimal calculate(Person person, String output) {
-        Objects.requireNonNull(person, "person must not be null");
-        Objects.requireNonNull(person.admissionDate(), "person.admissionDate must not be null");
+        Objects.requireNonNull(person, "person não deve esta null");
+        Objects.requireNonNull(person.admissionDate(), "person.admissionDate não deve esta null");
 
         BigDecimal fullSalary = calculateFullSalary(person.admissionDate());
 

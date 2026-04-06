@@ -15,12 +15,12 @@ public class PersonAgeCalculator {
     private final Clock clock;
 
     public PersonAgeCalculator(Clock clock) {
-        this.clock = Objects.requireNonNull(clock, "clock must not be null");
+        this.clock = Objects.requireNonNull(clock, "clock não deve esta null");
     }
 
     public Long calculate(Person person, String output) {
-        Objects.requireNonNull(person, "person must not be null");
-        Objects.requireNonNull(person.birthDate(), "person.birthDate must not be null");
+        Objects.requireNonNull(person, "person não deve esta null");
+        Objects.requireNonNull(person.birthDate(), "person.birthDate não deve esta null");
 
         LocalDate birthDate = person.birthDate();
         LocalDate today = LocalDate.now(clock);
